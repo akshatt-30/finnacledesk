@@ -36,10 +36,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
-2.
-3.
-4.
+2. the search function gives the rule id used to map the answer with the confidence factor. Hence we know, where and how the answer is retrieved from the handbook.
+3. 
+4. we try 3 times, with time difference increasing in each call. After 3 tries, we end the call. 
 5.
 6.
 7.
-8.
+8. an input token costs less but an output token costs almost 8 times the input token. 
+9.
