@@ -97,3 +97,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code"."
 **Done:** Implemented decide_claim() with two helper functions (_normalize_vendor, _rupees) and three rule checks. All 11 module 4 tests passed (0.11s). All 43 tests passed (41.48s). End-to-end test with RC-14: approved automatically (AUTO-001). check.py: 8/8 checks passed.
 **Decision:** All tests pass. Proceeding to Finish stage: update guide-state.md and audit.md, stage files, check for keys, commit.
+
+## Finish, 2026-12-06T16:32:55Z
+**Student said:** (continuing from previous message)
+**Done:** Updated guide-state.md and audit.md. Staged 7 files: claim_rules.py and 6 guide-docs files. Key check printed no files (grep exit code 1). Committed with message "Module 4: deciding a claim in code". Working tree clean.
+**Decision:** Module 4 complete. The function decide_claim() implements three financial rules (FIN-001 meal limit, FIN-003 deadline, FIN-008 duplicates) in pure Python with no AI, files, or database access, making decisions that cannot be manipulated by text printed on receipts.
