@@ -37,9 +37,9 @@ For each question, write two or three sentences in your own words, with one real
 
 1.
 2. the search function gives the rule id used to map the answer with the confidence factor. Hence we know, where and how the answer is retrieved from the handbook.
-3. 
+3. the agent is not allowed to pass the employee id as a parameter as it risks safety and information may get leaked when someone else's employee id is given in an cleverly passed message to the tool. 
 4. we try 3 times, with time difference increasing in each call. After 3 tries, we end the call. 
-5.
+5. the employee id is never passed as a parameter as someone else might try to pass and access the data it is not authorised to. Hence we pass only the context and before asking for claims, the user is validated once and hence we ensure authentication.
 6.
 7.
 8. an input token costs less but an output token costs almost 8 times the input token. 
