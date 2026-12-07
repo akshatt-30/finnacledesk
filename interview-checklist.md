@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. the chat page sends messages to handler.py which calls agent.answer(). the agent uses a LangGraph StateGraph with model_step and tool_step. it has a maximum of 4 AI calls so a confused model cannot loop forever and spend money. the guard checks staff IDs before any AI call in guard.py.
-2. the search function gives the rule id used to map the answer with the confidence factor. Hence we know, where and how the answer is retrieved from the handbook.
-3. the agent is not allowed to pass the employee id as a parameter as it risks safety and information may get leaked when someone else's employee id is given in an cleverly passed message to the tool. 
-4. we try 3 times, with time difference increasing in each call. After 3 tries, we end the call. 
-5. the employee id is never passed as a parameter as someone else might try to pass and access the data it is not authorised to. Hence we pass only the context and before asking for claims, the user is validated once and hence we ensure authentication.
-6. the handbook search uses vectors compared by similarity and keeps the best 5 results (top-k). this finds meaning not just matching words. the guard uses a regex pattern to match staff IDs before any AI call. the agent uses a graph with MAX_AI_CALLS = 4 limit in agent.py so the model cannot loop forever.
-7. an input token costs less but an output token costs almost 8 times the input token. 
-8.
+1. the chat page sends messages to handler.py which calls agent.answer(). the agent uses a LangGraph StateGraph with model_step and tool_step. it has MAX_AI_CALLS = 4 in agent.py so a confused model cannot loop forever and spend money.
+2. the search function in build_index.py returns the rule ID with each answer. the agent quotes this rule ID in its response so we can trace exactly which handbook rule was used. if the agent makes up a fake rule ID, the guard in agent.py removes it before showing the answer.
+3. the claims tool in agent.py has no employee_id parameter so the agent cannot pass a different person's ID. the guard in guard.py checks staff IDs with a regex pattern before any AI call. the agent cannot approve claims itself; it only recommends and a manager must click the approval link in approvals.py.
+4. handler.py tries 3 times with exponential backoff starting at 1 second. after 3 failures we show an apology message to the user. this gives the API time to recover if it is temporarily busy.
+5. the employee ID comes from the cookie stored after login, never from the chat message. the claims tool in agent.py receives only the question text as context. all test data in data/employees.csv and data/expense_claims.csv is made-up and keys stay in .env.
+6. the handbook search uses vectors compared by similarity and keeps the best 5 results (top-k). the guard uses a regex pattern to match staff IDs before any AI call. the agent uses a graph with MAX_AI_CALLS = 4 limit in agent.py so the model cannot loop forever.
+7. in my Module 1 Wi-Fi test, one answer used about 2500 input tokens and 150 output tokens. gemini-1.5-flash costs $0.075 per million input tokens and $0.30 per million output tokens. Module 3b needs 2-3 AI calls because the agent calls the model, then uses a tool, then calls the model again to give the final answer.
+8. i built FinnacleDesk across 6 modules with git tags module-1 through module-5 saved. Kiro wrote all the code and documents following the G.U.I.D.E. workflow tracked in guide-history/ and guide-docs/audit.md. in Module 3b, Kiro suggested adding a debug flag to see the agent's steps but I said no because the student guide didn't ask for it.
